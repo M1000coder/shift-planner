@@ -1,1 +1,65 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Shift Planner</title><meta name="description" content="Shift Planner for small business — local-first, offline automation and AI agents for planning, tracking, reminders and follow-up, with humans in charge."><meta property="og:title" content="Shift Planner"><meta property="og:description" content="Shift Planner for small business — local-first, offline automation and AI agents for planning, tracking, reminders and follow-up, with humans in charge."><meta property="og:image" content="https://m1000coder.github.io/shift-planner/assets/social-preview.svg"><link rel="icon" href="assets/logo.svg"><style>body{font-family:system-ui,sans-serif;margin:0;background:#0f172a;color:#e2e8f0}main{max-width:880px;margin:auto;padding:48px 20px}h1{font-size:44px}input,button{font-size:17px;padding:11px;border-radius:10px;border:1px solid #334155}button{background:#0891b2;color:white;cursor:pointer}li{margin:10px 0;font-size:18px}.card{background:#1e293b;padding:24px;border-radius:18px}</style></head><body><main><img src="assets/hero.svg" alt="Shift Planner" style="width:100%;border-radius:18px"><h1>Shift Planner</h1><p>Shift Planner for small business — local-first, offline automation and AI agents for planning, tracking, reminders and follow-up, with humans in charge.</p><section class="card"><h2>Local planner</h2><p>Add an item; it is saved only in this browser and works offline.</p><input id="i" placeholder="New item, booking, task or note" size="38"> <button onclick="add()">Add</button><ul id="l"></ul></section></main><script>const k='shift-planner-items';let a=JSON.parse(localStorage.getItem(k)||'[]');function draw(){l.innerHTML=a.map((x,n)=>'<li>'+x.replace(/</g,'&lt;')+' <button onclick="del('+n+')">Done</button></li>').join('')}function add(){if(!i.value.trim())return;a.push(i.value.trim());i.value='';localStorage.setItem(k,JSON.stringify(a));draw()}function del(n){a.splice(n,1);localStorage.setItem(k,JSON.stringify(a));draw()}draw();</script></body></html>
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shift Planner Steroid</title><meta name="description" content="Rotas, hours and coverage planned before the week starts — 12 free local tools for managers, teams and shift workers. No account, no upload.">
+<style>:root{--a:#2563eb;--b:#06b6d4}*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#0f172a;color:#e2e8f0}
+header{background:linear-gradient(135deg,var(--a),var(--b));padding:28px 20px;color:#fff}h1{margin:0 0 6px;font-size:clamp(26px,5vw,40px)}header p{margin:0;opacity:.95;max-width:720px}
+main{max-width:980px;margin:0 auto;padding:18px;display:grid;gap:16px}.card{background:#1e293b;border:1px solid #334155;border-radius:16px;padding:18px}
+input,button{font:inherit;border-radius:10px;border:1px solid #475569;padding:10px 12px;background:#0f172a;color:#e2e8f0}
+button{background:var(--a);border:0;color:#fff;cursor:pointer;font-weight:600}button.ghost{background:#334155}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}label{display:grid;gap:5px;font-size:14px;color:#cbd5e1}
+#result{font-size:clamp(30px,6vw,48px);font-weight:800;color:#fff}#unit{color:#94a3b8;font-size:18px}
+.tools{display:flex;flex-wrap:wrap;gap:8px}.tools button{background:#334155}.tools button.on{background:var(--a)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}small{color:#94a3b8}:focus-visible{outline:3px solid #facc15;outline-offset:2px}
+ul{list-style:none;padding:0;display:grid;gap:8px}li{display:flex;gap:8px;align-items:center;background:#0f172a;border:1px solid #334155;border-radius:10px;padding:8px 12px}
+li span{flex:1}li small{display:block}</style></head><body>
+<header><h1>🗓️ Shift Planner Steroid</h1><p>Rotas, hours and coverage planned before the week starts — 12 free local tools plus a Shift roster board for managers, teams and shift workers. No account, no upload, works offline.</p></header>
+<main>
+<section class="card"><div class="row"><input id="q" type="search" placeholder="Search tools…" aria-label="Search tools" style="flex:1;min-width:180px">
+<button id="fav" class="ghost" type="button">☆ Favourite</button></div><div class="tools" id="tools" style="margin-top:12px"></div></section>
+<section class="card"><h2 id="tname"></h2><div class="grid" id="fields"></div>
+<p><span id="result">–</span> <span id="unit"></span></p>
+<div class="row"><button id="copy" type="button">Copy summary</button><button id="exp" class="ghost" type="button">Export JSON</button>
+<label class="ghost" style="padding:10px 12px;border-radius:10px;background:#334155;cursor:pointer">Import JSON<input id="imp" type="file" accept="application/json" hidden></label></div>
+<p><small>Estimates from standard business formulas — check critical values (money, safety, law) before acting. Inputs stay in this browser.</small></p></section>
+<section class="card"><h2>Shift roster <small id="bcount"></small></h2>
+<div class="row"><input id="bname" placeholder="Name (person, client, spot, job…)" style="flex:2;min-width:160px">
+<input id="bwhen" placeholder="When / note (Mon 9:00, A12, follow up…)" style="flex:2;min-width:160px">
+<button id="badd" type="button">Add</button></div>
+<ul id="blist"></ul>
+<p><small>Saved only on this device (localStorage). Export JSON above includes this board — keep a backup.</small></p></section>
+</main>
+<script>
+const TOOLS=[{"name": "Weekly hours per person", "unit": "h/week", "fields": [{"label": "Shifts per week", "default": 5.0}, {"label": "Hours per shift", "default": 7.5}], "expr": "a*b"}, {"name": "Team hours weekly", "unit": "h/week", "fields": [{"label": "People", "default": 8.0}, {"label": "Hours each", "default": 35.0}], "expr": "a*b"}, {"name": "Coverage per hour", "unit": "people/hour", "fields": [{"label": "Team hours per day", "default": 56.0}, {"label": "Open hours", "default": 14.0}], "expr": "a/b"}, {"name": "Staff needed peak", "unit": "people", "fields": [{"label": "Customers per hour", "default": 90.0}, {"label": "Customers per staff/hour", "default": 18.0}], "expr": "a/b"}, {"name": "Overtime cost", "unit": "\u20ac/week", "fields": [{"label": "Overtime hours", "default": 12.0}, {"label": "Hourly cost (\u20ac)", "default": 18.0}, {"label": "Premium (%)", "default": 25.0}], "expr": "a*b*(1+c/100)"}, {"name": "Absence cover hours", "unit": "h", "fields": [{"label": "Absent people", "default": 2.0}, {"label": "Shift hours", "default": 7.5}], "expr": "a*b"}, {"name": "Rest days ratio", "unit": "% rest", "fields": [{"label": "Days worked", "default": 5.0}, {"label": "Days in period", "default": 7.0}], "expr": "(b-a)/b*100"}, {"name": "Labour cost share", "unit": "% of revenue", "fields": [{"label": "Labour cost (\u20ac/week)", "default": 5200.0}, {"label": "Revenue (\u20ac/week)", "default": 16000.0}], "expr": "a/b*100"}, {"name": "Shift swap fairness", "unit": "shifts each", "fields": [{"label": "Total weekend shifts", "default": 24.0}, {"label": "People", "default": 8.0}], "expr": "a/b"}, {"name": "Break minutes total", "unit": "min/day", "fields": [{"label": "People", "default": 8.0}, {"label": "Break min each", "default": 30.0}], "expr": "a*b"}, {"name": "Schedule lead time", "unit": "days", "fields": [{"label": "Published day of month", "default": 20.0}, {"label": "First shift day next month (32=1st)", "default": 32.0}], "expr": "(b-a)"}, {"name": "Understaffed hours", "unit": "h/week", "fields": [{"label": "Needed hours", "default": 300.0}, {"label": "Scheduled hours", "default": 282.0}], "expr": "a-b"}];
+const $=id=>document.getElementById(id);let cur=0;
+let favs=JSON.parse(localStorage.getItem("shift-planner-steroid_favs")||"[]");
+let board=JSON.parse(localStorage.getItem("shift-planner-steroid_board")||"[]");
+function calc(t,v){const[a,b,c,d]=v;const log=Math.log,sqrt=Math.sqrt,pi=Math.PI;return eval(t.expr);}
+function renderTools(){const q=$("q").value.toLowerCase();$("tools").innerHTML="";TOOLS.forEach((t,i)=>{if(q&&!t.name.toLowerCase().includes(q))return;
+const btn=document.createElement("button");btn.type="button";btn.textContent=(favs.includes(i)?"★ ":"")+t.name;btn.className=i===cur?"on":"";
+btn.onclick=()=>{cur=i;render();};$("tools").appendChild(btn);});}
+function values(){return [...document.querySelectorAll("#fields input")].map(x=>parseFloat(x.value)||0);}
+function update(){const t=TOOLS[cur];let r;try{r=calc(t,values());}catch(e){r=NaN;}
+$("result").textContent=isFinite(r)?(Math.round(r*100)/100).toLocaleString("en-US"):"–";$("unit").textContent=t.unit;
+$("fav").textContent=favs.includes(cur)?"★ Favourited":"☆ Favourite";}
+function render(){const t=TOOLS[cur];$("tname").textContent=t.name;$("fields").innerHTML="";
+t.fields.forEach(f=>{const l=document.createElement("label");l.textContent=f.label;const inp=document.createElement("input");
+inp.type="number";inp.step="any";inp.value=f.default;inp.oninput=update;l.appendChild(inp);$("fields").appendChild(l);});
+renderTools();update();}
+function renderBoard(){$("blist").innerHTML="";$("bcount").textContent="("+board.length+")";
+board.forEach((it,i)=>{const li=document.createElement("li");const s=document.createElement("span");
+s.textContent=it.name;const sm=document.createElement("small");sm.textContent=it.when||"";s.appendChild(sm);
+const del=document.createElement("button");del.type="button";del.className="ghost";del.textContent="✕";del.setAttribute("aria-label","Delete "+it.name);
+del.onclick=()=>{board.splice(i,1);saveBoard();};li.append(s,del);$("blist").appendChild(li);});}
+function saveBoard(){localStorage.setItem("shift-planner-steroid_board",JSON.stringify(board));renderBoard();}
+$("badd").onclick=()=>{const n=$("bname").value.trim();if(!n)return;board.push({name:n,when:$("bwhen").value.trim()});
+$("bname").value="";$("bwhen").value="";saveBoard();};
+$("q").oninput=renderTools;
+$("fav").onclick=()=>{favs=favs.includes(cur)?favs.filter(x=>x!==cur):[...favs,cur];localStorage.setItem("shift-planner-steroid_favs",JSON.stringify(favs));renderTools();update();};
+$("copy").onclick=()=>{const t=TOOLS[cur];const txt=t.name+": "+$("result").textContent+" "+t.unit+" ("+t.fields.map((f,i)=>f.label+"="+values()[i]).join(", ")+")";
+navigator.clipboard&&navigator.clipboard.writeText(txt);$("copy").textContent="Copied ✓";setTimeout(()=>$("copy").textContent="Copy summary",1500);};
+$("exp").onclick=()=>{const blob=new Blob([JSON.stringify({tool:TOOLS[cur].name,values:values(),favs,board},null,2)],{type:"application/json"});
+const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="shift-planner-steroid.json";a.click();};
+$("imp").onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(s=>{try{const j=JSON.parse(s);
+if(Array.isArray(j.board)){board=j.board;saveBoard();}
+const i=TOOLS.findIndex(t=>t.name===j.tool);if(i>=0){cur=i;render();[...document.querySelectorAll("#fields input")].forEach((x,k)=>x.value=j.values[k]??x.value);update();}}catch(_){}});};
+render();renderBoard();
+</script></body></html>

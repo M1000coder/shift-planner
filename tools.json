@@ -1,0 +1,186 @@
+[
+ {
+  "name": "Weekly hours per person",
+  "unit": "h/week",
+  "fields": [
+   {
+    "label": "Shifts per week",
+    "default": 5.0
+   },
+   {
+    "label": "Hours per shift",
+    "default": 7.5
+   }
+  ],
+  "expr": "a*b"
+ },
+ {
+  "name": "Team hours weekly",
+  "unit": "h/week",
+  "fields": [
+   {
+    "label": "People",
+    "default": 8.0
+   },
+   {
+    "label": "Hours each",
+    "default": 35.0
+   }
+  ],
+  "expr": "a*b"
+ },
+ {
+  "name": "Coverage per hour",
+  "unit": "people/hour",
+  "fields": [
+   {
+    "label": "Team hours per day",
+    "default": 56.0
+   },
+   {
+    "label": "Open hours",
+    "default": 14.0
+   }
+  ],
+  "expr": "a/b"
+ },
+ {
+  "name": "Staff needed peak",
+  "unit": "people",
+  "fields": [
+   {
+    "label": "Customers per hour",
+    "default": 90.0
+   },
+   {
+    "label": "Customers per staff/hour",
+    "default": 18.0
+   }
+  ],
+  "expr": "a/b"
+ },
+ {
+  "name": "Overtime cost",
+  "unit": "\u20ac/week",
+  "fields": [
+   {
+    "label": "Overtime hours",
+    "default": 12.0
+   },
+   {
+    "label": "Hourly cost (\u20ac)",
+    "default": 18.0
+   },
+   {
+    "label": "Premium (%)",
+    "default": 25.0
+   }
+  ],
+  "expr": "a*b*(1+c/100)"
+ },
+ {
+  "name": "Absence cover hours",
+  "unit": "h",
+  "fields": [
+   {
+    "label": "Absent people",
+    "default": 2.0
+   },
+   {
+    "label": "Shift hours",
+    "default": 7.5
+   }
+  ],
+  "expr": "a*b"
+ },
+ {
+  "name": "Rest days ratio",
+  "unit": "% rest",
+  "fields": [
+   {
+    "label": "Days worked",
+    "default": 5.0
+   },
+   {
+    "label": "Days in period",
+    "default": 7.0
+   }
+  ],
+  "expr": "(b-a)/b*100"
+ },
+ {
+  "name": "Labour cost share",
+  "unit": "% of revenue",
+  "fields": [
+   {
+    "label": "Labour cost (\u20ac/week)",
+    "default": 5200.0
+   },
+   {
+    "label": "Revenue (\u20ac/week)",
+    "default": 16000.0
+   }
+  ],
+  "expr": "a/b*100"
+ },
+ {
+  "name": "Shift swap fairness",
+  "unit": "shifts each",
+  "fields": [
+   {
+    "label": "Total weekend shifts",
+    "default": 24.0
+   },
+   {
+    "label": "People",
+    "default": 8.0
+   }
+  ],
+  "expr": "a/b"
+ },
+ {
+  "name": "Break minutes total",
+  "unit": "min/day",
+  "fields": [
+   {
+    "label": "People",
+    "default": 8.0
+   },
+   {
+    "label": "Break min each",
+    "default": 30.0
+   }
+  ],
+  "expr": "a*b"
+ },
+ {
+  "name": "Schedule lead time",
+  "unit": "days",
+  "fields": [
+   {
+    "label": "Published day of month",
+    "default": 20.0
+   },
+   {
+    "label": "First shift day next month (32=1st)",
+    "default": 32.0
+   }
+  ],
+  "expr": "(b-a)"
+ },
+ {
+  "name": "Understaffed hours",
+  "unit": "h/week",
+  "fields": [
+   {
+    "label": "Needed hours",
+    "default": 300.0
+   },
+   {
+    "label": "Scheduled hours",
+    "default": 282.0
+   }
+  ],
+  "expr": "a-b"
+ }
+]
