@@ -1,0 +1,26 @@
+{
+  "name": "shift-planner",
+  "tagline": "Shift Planner for small business \u2014 local-first, offline automation and AI agents for planning, tracking, reminders and follow-up, with humans in charge.",
+  "topics": [
+    "shift-planner",
+    "business",
+    "automation",
+    "ai-agents",
+    "local-first",
+    "offline"
+  ],
+  "agents": [
+    {
+      "name": "shift-planner-planner",
+      "role": "Plan the day, week and priorities"
+    },
+    {
+      "name": "shift-planner-tracker",
+      "role": "Track status, stock, money and deadlines"
+    },
+    {
+      "name": "shift-planner-follow-up",
+      "role": "Draft reminders and follow-up messages for human approval"
+    }
+  ]
+}
